@@ -1,0 +1,61 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+
+.upper-box{
+    width: 100%;
+    height: 20vh;
+    background-color: #60B2E5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lower-box{
+    background-color: #71A2B6;
+    width: 100%;
+    height: 80vh;
+}
+
+.guessmsg-and-form{
+    display: flex;
+    justify-content: center;
+}
+
+#guessmsg{
+    font-size: 3rem;
+    height: 20vh;
+    margin-right: 2rem;
+    margin-top: 10rem;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+input{
+    width: 4rem;
+    height: 3rem;
+    border-radius: 10px;
+    margin-top: 10rem;
+    text-align: center;
+    font-size: 2.5rem;
+}
+
+#msg-box-container{
+    text-align: center;
+}
+
+#msg-box{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 2rem;
+    background-color: #B8F2E6;
+    padding: 0.7rem;
+    border-radius: 0.7rem;
+    display: inline-block; /* Allows it to shrink to text width */
+    text-align: center;
+    margin-top: 2rem;
+}
+
+#description{
+    margin: 1rem;
+    margin-top: 3.5rem;
+}
