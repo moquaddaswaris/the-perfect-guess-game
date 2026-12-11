@@ -3,32 +3,114 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>The perfect guess</title>
+        <meta name="color-scheme" content="light dark">
+        <title>The Perfect Guess — Number Guessing Game</title>
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
+        <main class="game-shell">
+            <section class="game-card" aria-labelledby="game-title">
+                <header class="game-header">
+                    <p class="eyebrow">Number Guessing Challenge</p>
+                    <h1 id="game-title">Unlock the Number, Rule the Game!</h1>
+                    <p class="subtitle">Find the secret number in as few attempts as possible.</p>
+                </header>
 
-        <main>
-            <div class="upper-box">
-                <h1>Unlock the Number, Rule the Game!</h1>
-            </div>
+                <div class="game-body">
+                    <fieldset class="difficulty-group">
+                        <legend class="difficulty-legend">Difficulty Range</legend>
+                        <div class="difficulty-options">
+                            <label class="difficulty-option">
+                                <input type="radio" name="difficulty" value="50">
+                                <span>Easy (1–50)</span>
+                            </label>
+                            <label class="difficulty-option">
+                                <input type="radio" name="difficulty" value="100" checked>
+                                <span>Classic (1–100)</span>
+                            </label>
+                            <label class="difficulty-option">
+                                <input type="radio" name="difficulty" value="500">
+                                <span>Hard (1–500)</span>
+                            </label>
+                        </div>
+                    </fieldset>
 
-            <div class="lower-box">
-                <div class="guessmsg-and-form">
-                    <div id="guessmsg">Guess the number : </div>
-                    <form id="guess-form">
-                        <input type="text" id="input-value" placeholder="" required>
+                    <div class="stats-grid" aria-label="Game statistics">
+                        <div class="stat-tile">
+                            <span class="stat-label">Attempts</span>
+                            <strong class="stat-value" id="attempts-count">0</strong>
+                        </div>
+                        <div class="stat-tile">
+                            <span class="stat-label">Active Range</span>
+                            <strong class="stat-value" id="range-display">1 – 100</strong>
+                        </div>
+                        <div class="stat-tile">
+                            <span class="stat-label">Best Score</span>
+                            <strong class="stat-value" id="best-score">—</strong>
+                        </div>
+                    </div>
+
+                    <div class="range-meter" aria-hidden="true">
+                        <div class="range-meter-track">
+                            <div class="range-meter-fill" id="range-fill"></div>
+                        </div>
+                    </div>
+
+                    <form id="guess-form" class="guess-form" novalidate>
+                        <label for="input-value" class="guess-label">
+                            Enter a number between <span id="range-min-label">1</span> and <span id="range-max-label">100</span>
+                        </label>
+                        <div class="input-row">
+                            <input
+                                type="number"
+                                id="input-value"
+                                name="guess"
+                                min="1"
+                                max="100"
+                                step="1"
+                                inputmode="numeric"
+                                autocomplete="off"
+                                enterkeyhint="go"
+                                aria-describedby="msg-box"
+                                placeholder="?"
+                                required
+                            >
+                            <button type="submit" id="submit-btn" class="btn btn-primary">
+                                Guess
+                            </button>
+                            <button type="button" id="reset-btn" class="btn btn-secondary">
+                                New Game
+                            </button>
+                        </div>
                     </form>
-                </div>
-                <div id="msg-box-container">
-                    <div id="msg-box">Let's start!</div>
-                </div>
-                <div id="description">Welcome to the Number Guessing Game! 🎯
 
-                    In this game, the computer selects a random number between 1 and 100, and your goal is to guess it as quickly as possible. Each time you enter a number, the game will guide you by telling you whether your guess is too high 📉 or too low 📈.</div>
-            </div>
+                    <div id="msg-box" class="msg-box" data-state="neutral" role="status" aria-live="polite" aria-atomic="true">
+                        <span class="msg-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <circle cx="12" cy="12" r="5"></circle>
+                                <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+                            </svg>
+                        </span>
+                        <span class="msg-text">Let's start! Pick your first number.</span>
+                    </div>
 
+                    <section class="history-section" aria-labelledby="history-heading">
+                        <h2 id="history-heading" class="history-heading">Previous Guesses</h2>
+                        <p id="history-empty" class="history-empty">No guesses yet — take a shot!</p>
+                        <ul id="history-list" class="history-list" hidden></ul>
+                    </section>
+
+                    <details class="rules-details">
+                        <summary>How to play</summary>
+                        <p id="description">
+                            The computer chooses a secret whole number within the selected range. After each guess, you'll learn whether to aim higher or lower, and the active range narrows down automatically. Beat your personal best by solving it in fewer attempts!
+                        </p>
+                    </details>
+                </div>
+            </section>
         </main>
+
         <script src="script.js"></script>
     </body>
 </html>
